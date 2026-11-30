@@ -1,5 +1,7 @@
 # claude-artifact-redesign
 
+[![Support me on SupportKori](https://img.shields.io/badge/Support%20me%20on-SupportKori-FFDD00?style=flat-square)](https://www.supportkori.com/tajbinkhanevan)
+
 A Claude Code skill (`/claude-artifact-redesign`) that redesigns an existing app's UI as an interactive Claude Artifact, then
 has a fresh reviewer subagent audit it each round until the reviewer returns
 `READY FOR USER VIEW`.
