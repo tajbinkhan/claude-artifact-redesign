@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.4.0 (2026-12-02)
+
+- UX comes before looks. Step 1 records each top task's flow and step count in the current app.
+  A new F group in `references/ux-rules.md` requires no extra steps on a top task, an obvious
+  next step, and flow over visual effects.
+- The skill finds the project's UI library and theme file and asks the user once to confirm it.
+  A new L group of rules makes the design use the library's components, the project's tokens and
+  icons, and no home-made controls where the library has one.
+- Before the full build, the skill shows 2 or 3 clickable variants with different UX approaches
+  in one artifact, with step counts and trade-offs for each. It recommends one, explains the
+  others, and waits for the user to choose.
+- The skill also handles adding a new section to an existing page, not only redesigns.
+- The reviewer does each top task first and counts the steps. It rates task completion first and
+  visual quality near the end, checks library consistency, and cannot approve a design that adds
+  unexplained steps to a top task.
+- The delivery reports the chosen variant, the library used, and step counts before and after.
+
 ## 1.3.0 (2026-11-28)
 
 - Added `references/ux-rules.md` with UX patterns by task, UX laws and response times, visual
