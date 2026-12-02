@@ -3,9 +3,42 @@
 The builder follows these rules and the reviewer checks against them. Each rule has an ID so a
 review can cite it, for example "V4 broken: two primary buttons in the ticket header".
 
-Pattern rules (P) apply when the screen has that kind of content or task. Every other rule
-applies to every screen. Break a rule only when the product needs it, and say why in the
+Pattern rules (P) apply when the screen has that kind of content or task. Library rules (L)
+apply when the project has a confirmed UI library. Every other rule applies to every screen. Break a rule only when the product needs it, and say why in the
 delivery.
+
+## F. Task flow rules (these come first)
+
+A design that looks good but slows a top task down has failed. Check these before any visual
+rule.
+
+- **F1. Measure the flows.** Each top task has a written flow: where it starts, each step, where
+  it ends. Count the steps (clicks, keystrokes that move the task forward, page or modal changes)
+  in the current app and in the design.
+- **F2. No extra steps.** A top task takes no more steps than in the current app. An added step
+  needs a stated reason, such as preventing an error that costs more than the step.
+- **F3. Next step is obvious.** At every step the user can see what to do next without reading
+  help text, hovering or guessing.
+- **F4. Attention order.** The first thing the eye lands on is the thing the most frequent task
+  needs. Decoration, totals and branding come after.
+- **F5. Looks never beat flow.** When a visual choice and a flow choice conflict, the flow wins.
+  Cut a visual effect before adding a step, hiding a control or lowering contrast.
+
+## L. UI library rules
+
+These apply when the project already has a UI library and the user confirmed it.
+
+- **L1. Library components.** Build with the library's components and their documented variants,
+  sizes and states. Use the project's own wrappers where they exist (for example
+  `components/ui/button.tsx`).
+- **L2. Project tokens.** Colors, radii, fonts and spacing come from the project's theme file,
+  copied as they are. No new palette.
+- **L3. No home-made widgets.** Do not build a custom control when the library has one for the
+  job (dialog, select, tabs, toast, table, date picker). If the design needs something the
+  library lacks, say so and name the closest library part.
+- **L4. Project icons.** Use the icon set the project already uses.
+- **L5. Mapped parts.** Each part of the page names the library component it stands for, in a
+  `data-component` attribute or a comment, so a developer can carry the design into the code.
 
 ## P. Patterns, chosen by the task
 
