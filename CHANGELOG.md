@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.5.0 (2026-12-02)
+
+Fixes from a run that stopped three times to ask whether to fix the issues left after an approval.
+
+- A review passes only when it lists no critical, high or medium issues. Before, the loop stopped
+  at the first approval even with medium issues open.
+- After a round that does not pass, Claude fixes the low issues too, looks for the same problem in
+  the rest of the page, and tries each fix in a browser before the next review.
+- The reviewer gets a definition for each severity. Losing typed input or sending something by
+  accident is high.
+- The limit is 8 rounds, up from 5. If round 8 does not pass, the page stays as that reviewer saw
+  it and the open issues are listed.
+- The final report no longer asks whether to fix the open issues or run another review.
+
 ## 1.4.0 (2026-12-02)
 
 - UX comes before looks. Step 1 records each top task's flow and step count in the current app.

@@ -151,7 +151,7 @@ Give the reviewer:
 - each top task's flow and step count in the current app, from step 1
 - the confirmed UI library, its theme file path and its component folder, or "no library"
 - the round number
-- from round 2 on, the previous reviewer's issue list exactly as it wrote it, and any medium
+- from round 2 on, the previous reviewer's issue list exactly as it wrote it, and any
   issues you skipped with your reason for each
 
 Do not tell the reviewer what you changed, which variant was chosen or why, or what you think of
@@ -194,8 +194,7 @@ If no browser works, review the source only, start your report with "BROWSER CHE
 list the checks you could not run, and end with NOT READY.
 
 If a previous issue list is attached, mark each of those issues "fixed" or "not fixed" based on
-what you see on the page. Do not raise a skipped medium issue again unless the stated reason is
-wrong.
+what you see on the page. Do not raise a skipped issue again unless the stated reason is wrong.
 
 Rate each area as "pass" or "issues found", in this order:
 1. Task completion
@@ -211,7 +210,15 @@ Rate each area as "pass" or "issues found", in this order:
 11. Overall cognitive load
 
 List every issue as: severity (critical / high / medium / low), rule ID if one applies, location,
-problem, recommended fix.
+problem, recommended fix. Report everything you find in this round. Do not hold issues back for a
+later one.
+
+Severity:
+- critical: a top task cannot be finished, or the page breaks
+- high: users can lose typed input, send or delete something by accident, or get stuck on a task
+- medium: users can finish, but a control misbehaves, feedback is missing or wrong, or a rule is
+  broken in a way they will notice
+- low: polish that does not change what users can do or understand
 
 End with exactly one of these lines:
 READY FOR USER VIEW
@@ -219,34 +226,43 @@ NOT READY
 
 Use READY FOR USER VIEW only if you tested the page in a browser, every top task can be finished
 without confusion in no more steps than the current app (or an extra step has a stated reason you
-accept), no critical or high issues remain, the hierarchy is clear, the design is consistent with
-the UI library, and it is responsive and usable.
+accept), no critical, high or medium issues remain, the hierarchy is clear, the design is
+consistent with the UI library, and it is responsive and usable. Low issues alone are not a reason
+for NOT READY. Rate each issue by the severity list above, never by the verdict you want to give.
 ```
 
-After each round:
-1. Fix every critical and high issue. Fix medium issues unless one conflicts with a product
-   requirement, and note why you skipped it.
-2. Republish from the same path.
-3. Start a new reviewer.
-4. Stop when a reviewer's last line is `READY FOR USER VIEW`.
+A round passes only when the reviewer's last line is `READY FOR USER VIEW` and its list has no
+critical, high or medium issues. If it says `READY FOR USER VIEW` but still lists one of those,
+treat the round as NOT READY. A medium issue you skipped for a product requirement does not count,
+unless the reviewer says your reason is wrong.
 
-An approval can still list medium or low issues. Do not fix them after the approving round,
-because those changes would go out unreviewed. List them in the delivery instead.
+After each round that does not pass, up to round 7:
+1. Fix every critical, high, medium and low issue. Skip a medium or low issue only when it
+   conflicts with a product requirement, and note why.
+2. Look for the same problem in the rest of the page and fix it there too.
+3. Try each fix in a browser, including repeated taps and two actions at once when the fix touches
+   a control that sends, saves or loads.
+4. Republish from the same path and start a new reviewer.
+
+When a round passes, stop. Do not fix the low issues it lists, because those changes would go out
+unreviewed. List them in the delivery instead.
 
 The loop runs on its own. The user already approved it by starting the skill and choosing a
 variant, so between rounds:
 - do not ask whether to keep fixing, re-review or republish
 - do not end the turn, and do not offer a "continue?" choice or button
 - do not send a progress report that waits for a reply
-- keep going from one round to the next until the reviewer approves or round 5 ends
+- keep going from one round to the next until a round passes or round 8 ends
 
 Ask the user something mid-loop only when a fix would remove or change a feature or business
 rule from step 1. Fix everything else and keep going.
 
-Never declare approval yourself. Stop after 5 rounds without approval and report the open issues
-and the last verdict to the user. If a reviewer reports "BROWSER CHECK NOT RUN" or a tool fails,
-retry that round once with a new reviewer. If it happens again, stop, tell the user the loop
-cannot finish without browser access, and do not count that round as a pass.
+Never declare approval yourself. If round 8 does not pass, stop there. Leave the page as the round
+8 reviewer saw it, and report its open issues and verdict to the user.
+
+If a reviewer reports "BROWSER CHECK NOT RUN" or a tool fails, retry that round once with a new
+reviewer. If it happens again, stop, tell the user the loop cannot finish without browser access,
+and do not count that round as a pass.
 
 ## 7. Deliver
 
@@ -259,4 +275,7 @@ Tell the user:
   you broke on purpose and why
 - the number of review rounds
 - the final reviewer verdict, quoted
-- the medium and low issues the approving reviewer still listed, one line each
+- the issues still open, one line each: the low ones after a pass, or all of them after round 8
+
+The delivery is a report. Do not end it, or any next-step box or button the app shows, by asking
+whether to fix the open issues or run another review. The user will ask if they want more.

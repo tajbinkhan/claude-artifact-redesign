@@ -58,7 +58,7 @@ Installed as a plugin, the command carries the plugin name as a prefix:
 `/claude-artifact-redesign:claude-artifact-redesign`.
 
 The skill sets `disable-model-invocation: true`, so Claude runs it only when you type the command.
-Every round starts a new reviewer subagent, and a run can take up to 5 rounds. Delete that line
+Every round starts a new reviewer subagent, and a run can take up to 8 rounds. Delete that line
 from `SKILL.md` if you want Claude to start the skill on its own.
 
 The skill asks you at most three things, all before the review loop: the scope (only when your
@@ -92,11 +92,11 @@ approve the design. Without one, the skill stops after a retry and tells you why
    HTML file on 127.0.0.1 and does each top task first, counting the steps. It then checks the
    rest of the page against the rules file and rates 11 areas, with task completion first and
    visual quality near the end. It ranks every issue by severity with the broken rule's ID and
-   ends with `READY FOR USER VIEW` or `NOT READY`. Claude fixes every critical and high issue
-   and republishes.
-7. Stops on approval, or after 5 rounds with the open issues listed. Claude never approves its own
-   work. The final report includes step counts before and after, and the medium and low issues
-   still open at approval.
+   ends with `READY FOR USER VIEW` or `NOT READY`. Claude fixes the issues, tries the fixes in a
+   browser, republishes and starts the next round without asking you.
+7. Stops when a review has no critical, high or medium issues left, or after 8 rounds with the
+   open issues listed. Claude never approves its own work. The final report includes step counts
+   before and after, and any issues still open.
 
 The reviewer starts its server with `python -m http.server`, so Python on the PATH helps. Without
 it, the reviewer falls back to the artifact URL.
